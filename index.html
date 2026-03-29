@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>面談対応ガイド | HUMEDIA japan.</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+  background: #F2F0EB;
+  color: #1a1a1a;
+  padding-bottom: 48px;
+}
+
+/* ===== HERO ===== */
+.hero {
+  background: #111;
+  color: #fff;
+  padding: 36px 20px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 30%, #1a3a5c 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, #1a3a2a 0%, transparent 50%);
+}
+.hero-inner { position: relative; z-index: 1; }
+.hero-tag {
+  display: inline-block;
+  font-size: 10px; letter-spacing: 0.12em;
+  color: #aaa; border: 0.5px solid #444;
+  padding: 4px 12px; border-radius: 20px; margin-bottom: 14px;
+}
+.hero h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+.hero h1 span { color: #6ab4ff; }
+.hero p { font-size: 12px; color: #888; margin-top: 10px; line-height: 1.6; }
+.hero-time {
+  display: flex; justify-content: center; gap: 6px; margin-top: 18px; flex-wrap: wrap;
+}
+.time-badge {
+  background: rgba(255,255,255,0.08);
+  border: 0.5px solid rgba(255,255,255,0.15);
+  border-radius: 8px; padding: 8px 14px; text-align: center;
+}
+.time-badge .t { font-size: 18px; font-weight: 700; color: #fff; }
+.time-badge .l { font-size: 10px; color: #888; margin-top: 2px; }
+
+/* ===== FLOW OVERVIEW ===== */
+.section { padding: 20px 16px 0; }
+.section-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  color: #888; margin-bottom: 14px; text-transform: uppercase;
+}
+
+.flow-overview {
+  display: flex; align-items: center; gap: 0;
+  overflow-x: auto; padding-bottom: 4px;
+  margin-bottom: 20px;
+  -webkit-overflow-scrolling: touch;
+}
+.flow-node {
+  flex-shrink: 0;
+  background: #fff;
+  border-radius: 12px;
+  border: 0.5px solid #e0ddd6;
+  padding: 12px 14px;
+  text-align: center;
+  min-width: 80px;
+}
+.flow-node .fn { font-size: 18px; font-weight: 700; }
+.flow-node .fl { font-size: 10px; color: #888; margin-top: 2px; white-space: nowrap; }
+.flow-node.c1 .fn { color: #185FA5; }
+.flow-node.c2 .fn { color: #3B6D11; }
+.flow-node.c3 .fn { color: #854F0B; }
+.flow-node.c4 .fn { color: #72243E; }
+.flow-arrow {
+  flex-shrink: 0; color: #ccc; font-size: 16px; padding: 0 4px;
+}
+
+/* ===== PHASE CARDS ===== */
+.phase-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 0.5px solid #e0ddd6;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.phase-header {
+  padding: 16px 18px;
+  display: flex; align-items: center; gap: 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.phase-header:active { background: #f9f8f5; }
+.phase-num {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; flex-shrink: 0;
+}
+.p1 { background: #E6F1FB; color: #0C447C; }
+.p2 { background: #EAF3DE; color: #27500A; }
+.p3 { background: #FAEEDA; color: #633806; }
+.p4 { background: #FBEAF0; color: #72243E; }
+.phase-meta { flex: 1; }
+.phase-name { font-size: 15px; font-weight: 700; color: #111; }
+.phase-time { font-size: 11px; color: #aaa; margin-top: 1px; }
+.phase-chev { font-size: 11px; color: #bbb; transition: transform 0.25s; }
+.phase-chev.open { transform: rotate(180deg); }
+.phase-body { display: none; padding: 0 18px 18px; }
+.phase-body.open { display: block; }
+
+/* ===== VISUAL FLOW inside phase ===== */
+.v-flow { margin: 4px 0 12px; }
+.v-step {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 0.5px solid #f0efe9;
+  position: relative;
+}
+.v-step:last-child { border-bottom: none; }
+.v-step-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0; margin-top: 1px;
+  background: #f5f4f0;
+}
+.v-step-body { flex: 1; }
+.v-step-title { font-size: 13px; font-weight: 700; color: #111; margin-bottom: 3px; }
+.v-step-desc { font-size: 12px; color: #555; line-height: 1.65; }
+
+/* ===== ILLUSTRATION SVGs ===== */
+.illus { margin: 12px 0; border-radius: 12px; overflow: hidden; background: #f8f7f3; }
+.illus svg { width: 100%; display: block; }
+
+/* ===== SCRIPT BOX ===== */
+.script-box {
+  background: #f8f7f3; border-radius: 12px;
+  padding: 14px 16px; margin: 10px 0;
+}
+.script-label {
+  font-size: 10px; font-weight: 700; color: #aaa;
+  letter-spacing: 0.06em; margin-bottom: 8px;
+}
+.script-text { font-size: 13px; color: #222; line-height: 1.8; }
+
+/* ===== TIP / WARN ===== */
+.tip {
+  background: #EEF5FF; border-radius: 10px;
+  padding: 11px 14px; margin: 8px 0;
+  font-size: 12px; color: #1a3a60; line-height: 1.65;
+}
+.tip-label { font-size: 10px; font-weight: 700; color: #185FA5; margin-bottom: 4px; }
+.warn {
+  background: #FFF7ED; border-radius: 10px;
+  padding: 11px 14px; margin: 8px 0;
+  font-size: 12px; color: #7c4a00; line-height: 1.65;
+}
+.warn-label { font-size: 10px; font-weight: 700; color: #854F0B; margin-bottom: 4px; }
+
+/* ===== CHECK LIST ===== */
+.check-list { list-style: none; margin: 8px 0; }
+.check-list li {
+  font-size: 13px; color: #222;
+  padding: 8px 0; border-bottom: 0.5px solid #f0efe9;
+  display: flex; gap: 10px; align-items: flex-start; line-height: 1.55;
+}
+.check-list li:last-child { border-bottom: none; }
+.check-box {
+  width: 18px; height: 18px; border-radius: 5px;
+  border: 1.5px solid #ccc; flex-shrink: 0; margin-top: 1px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.check-box.checked { background: #111; border-color: #111; }
+.check-box.checked::after { content: "✓"; font-size: 11px; color: #fff; font-weight: 700; }
+
+/* ===== POINT PILLS ===== */
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.pill {
+  font-size: 11px; padding: 5px 12px; border-radius: 20px; font-weight: 600;
+}
+.pill-blue { background: #E6F1FB; color: #0C447C; }
+.pill-green { background: #EAF3DE; color: #27500A; }
+.pill-amber { background: #FAEEDA; color: #633806; }
+.pill-red { background: #FCEBEB; color: #791F1F; }
+
+/* ===== DIAMOND CALC ===== */
+.calc-box {
+  background: #111; border-radius: 14px;
+  padding: 16px 18px; margin: 12px 0; color: #fff;
+}
+.calc-title { font-size: 11px; color: #888; letter-spacing: 0.06em; margin-bottom: 12px; }
+.calc-row {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 8px;
+}
+.calc-label { font-size: 12px; color: #aaa; width: 90px; flex-shrink: 0; }
+.calc-input {
+  flex: 1; background: #222; border: 0.5px solid #333;
+  border-radius: 8px; padding: 8px 12px;
+  font-size: 14px; font-weight: 700; color: #fff;
+  font-family: inherit;
+  -webkit-appearance: none;
+}
+.calc-result {
+  background: #1a2a3a; border-radius: 10px;
+  padding: 12px 14px; margin-top: 8px;
+}
+.calc-result-label { font-size: 11px; color: #6ab4ff; margin-bottom: 4px; }
+.calc-result-val { font-size: 20px; font-weight: 700; color: #fff; }
+.calc-result-sub { font-size: 11px; color: #888; margin-top: 2px; }
+
+/* ===== FOOTER ===== */
+.footer { text-align: center; padding: 24px 20px; font-size: 11px; color: #aaa; }
+
+/* ===== DIVIDER ===== */
+.div { height: 0.5px; background: #eeede8; margin: 12px 0; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">HUMEDIA japan. — 面談マニュアル</div>
+    <h1>初回面談<span>対応ガイド</span></h1>
+    <p>スカウトから登録完了まで、<br>この1枚で完結するフローガイド</p>
+    <div class="hero-time">
+      <div class="time-badge"><div class="t">10</div><div class="l">自己紹介</div></div>
+      <div class="time-badge"><div class="t">15</div><div class="l">配信説明</div></div>
+      <div class="time-badge"><div class="t">25</div><div class="l">登録作業</div></div>
+      <div class="time-badge"><div class="t">10</div><div class="l">目標設定</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOW OVERVIEW -->
+<div class="section">
+  <div class="section-title">面談の全体フロー</div>
+
+  <!-- Illustrated flow -->
+  <div class="illus">
+    <svg viewBox="0 0 360 100" xmlns="http://www.w3.org/2000/svg">
+      <!-- BG -->
+      <rect width="360" height="100" fill="#f8f7f3"/>
+
+      <!-- Node 1 -->
+      <rect x="10" y="24" width="72" height="52" rx="10" fill="#E6F1FB"/>
+      <text x="46" y="46" text-anchor="middle" font-size="9" font-weight="700" fill="#0C447C" font-family="sans-serif">STEP 1</text>
+      <text x="46" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#185FA5" font-family="sans-serif">自己紹介</text>
+      <text x="46" y="71" text-anchor="middle" font-size="9" fill="#185FA5" font-family="sans-serif">10分</text>
+
+      <!-- Arrow -->
+      <polygon points="88,48 96,52 88,56" fill="#ccc"/>
+      <line x1="82" y1="52" x2="96" y2="52" stroke="#ccc" stroke-width="1.5"/>
+
+      <!-- Node 2 -->
+      <rect x="98" y="24" width="72" height="52" rx="10" fill="#EAF3DE"/>
+      <text x="134" y="46" text-anchor="middle" font-size="9" font-weight="700" fill="#27500A" font-family="sans-serif">STEP 2</text>
+      <text x="134" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#3B6D11" font-family="sans-serif">配信説明</text>
+      <text x="134" y="71" text-anchor="middle" font-size="9" fill="#3B6D11" font-family="sans-serif">15分</text>
+
+      <!-- Arrow -->
+      <polygon points="176,48 184,52 176,56" fill="#ccc"/>
+      <line x1="170" y1="52" x2="184" y2="52" stroke="#ccc" stroke-width="1.5"/>
+
+      <!-- Node 3 -->
+      <rect x="186" y="24" width="72" height="52" rx="10" fill="#FAEEDA"/>
+      <text x="222" y="46" text-anchor="middle" font-size="9" font-weight="700" fill="#633806" font-family="sans-serif">STEP 3</text>
+      <text x="222" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#854F0B" font-family="sans-serif">登録作業</text>
+      <text x="222" y="71" text-anchor="middle" font-size="9" fill="#854F0B" font-family="sans-serif">25分</text>
+
+      <!-- Arrow -->
+      <polygon points="264,48 272,52 264,56" fill="#ccc"/>
+      <line x1="258" y1="52" x2="272" y2="52" stroke="#ccc" stroke-width="1.5"/>
+
+      <!-- Node 4 -->
+      <rect x="274" y="24" width="76" height="52" rx="10" fill="#FBEAF0"/>
+      <text x="312" y="46" text-anchor="middle" font-size="9" font-weight="700" fill="#72243E" font-family="sans-serif">STEP 4</text>
+      <text x="312" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#993556" font-family="sans-serif">目標設定</text>
+      <text x="312" y="71" text-anchor="middle" font-size="9" fill="#993556" font-family="sans-serif">10分</text>
+
+      <!-- Total time -->
+      <text x="180" y="96" text-anchor="middle" font-size="9" fill="#aaa" font-family="sans-serif">合計所要時間：約60分</text>
+    </svg>
+  </div>
+</div>
+
+<!-- PHASE 1: 自己紹介 -->
+<div class="section">
+  <div class="phase-card">
+    <div class="phase-header" onclick="togglePhase(1)">
+      <div class="phase-num p1">1</div>
+      <div class="phase-meta">
+        <div class="phase-name">自己紹介</div>
+        <div class="phase-time">所要時間：10分</div>
+      </div>
+      <div class="phase-chev open" id="chev1">▼</div>
+    </div>
+    <div class="phase-body open" id="phase1">
+
+      <!-- Illustration: greeting flow -->
+      <div class="illus">
+        <svg viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg">
+          <rect width="340" height="120" fill="#f0f6ff"/>
+
+          <!-- Manager bubble -->
+          <rect x="12" y="14" width="140" height="44" rx="10" fill="#185FA5"/>
+          <polygon points="28,58 20,70 40,58" fill="#185FA5"/>
+          <text x="82" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="sans-serif">マネージャー</text>
+          <text x="82" y="48" text-anchor="middle" font-size="9" fill="#cde4ff" font-family="sans-serif">自己紹介 → 場を和ませる</text>
+
+          <!-- Person icon manager -->
+          <circle cx="82" cy="85" r="10" fill="#185FA5" opacity="0.2"/>
+          <text x="82" y="89" text-anchor="middle" font-size="11" font-family="sans-serif">🧑‍💼</text>
+
+          <!-- Arrow -->
+          <text x="170" y="50" text-anchor="middle" font-size="18" fill="#ccc" font-family="sans-serif">⇄</text>
+
+          <!-- Liver bubble -->
+          <rect x="188" y="14" width="140" height="44" rx="10" fill="#EAF3DE"/>
+          <polygon points="300,58 320,70 308,58" fill="#EAF3DE"/>
+          <text x="258" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#27500A" font-family="sans-serif">候補者（ライバー）</text>
+          <text x="258" y="48" text-anchor="middle" font-size="9" fill="#3B6D11" font-family="sans-serif">経緯・現在の仕事を話す</text>
+
+          <!-- Person icon liver -->
+          <circle cx="258" cy="85" r="10" fill="#3B6D11" opacity="0.2"/>
+          <text x="258" y="89" text-anchor="middle" font-size="11" font-family="sans-serif">🙋</text>
+
+          <!-- Bottom label -->
+          <text x="170" y="112" text-anchor="middle" font-size="9" fill="#888" font-family="sans-serif">フランクなトーンで信頼関係を作る</text>
+        </svg>
+      </div>
+
+      <div class="v-flow">
+        <div class="v-step">
+          <div class="v-step-icon">👋</div>
+          <div class="v-step-body">
+            <div class="v-step-title">マネージャーの自己紹介</div>
+            <div class="v-step-desc">「HUMEDIA japan. マネージャーの○○です」と明るく挨拶。フランクな雰囲気を作る。</div>
+          </div>
+        </div>
+        <div class="v-step">
+          <div class="v-step-icon">💬</div>
+          <div class="v-step-body">
+            <div class="v-step-title">候補者の自己紹介を促す</div>
+            <div class="v-step-desc">「ライブ配信にご興味をもっていただいた経緯からお聞かせください」と促す。</div>
+          </div>
+        </div>
+        <div class="v-step">
+          <div class="v-step-icon">🏢</div>
+          <div class="v-step-body">
+            <div class="v-step-title">現在の仕事を確認</div>
+            <div class="v-step-desc">配信時間が確保できそうかを確認する。</div>
+          </div>
+        </div>
+        <div class="v-step">
+          <div class="v-step-icon">📱</div>
+          <div class="v-step-body">
+            <div class="v-step-title">TikTok理解度を確認</div>
+            <div class="v-step-desc">「普段TikTokで配信とか見たことありますか？」と聞き、理解度を把握する。</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 2: ライブ配信説明 -->
+<div class="section">
+  <div class="phase-card">
+    <div class="phase-header" onclick="togglePhase(2)">
+      <div class="phase-num p2">2</div>
+      <div class="phase-meta">
+        <div class="phase-name">ライブ配信の説明</div>
+        <div class="phase-time">所要時間：15分</div>
+      </div>
+      <div class="phase-chev" id="chev2">▼</div>
+    </div>
+    <div class="phase-body" id="phase2">
+
+      <!-- Illustration: 3 points -->
+      <div class="illus">
+        <svg viewBox="0 0 340 90" xmlns="http://www.w3.org/2000/svg">
+          <rect width="340" height="90" fill="#f8fff4"/>
+
+          <!-- Point 1 -->
+          <rect x="10" y="14" width="96" height="62" rx="10" fill="#EAF3DE"/>
+          <text x="58" y="36" text-anchor="middle" font-size="20" font-family="sans-serif">🕐</text>
+          <text x="58" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="#27500A" font-family="sans-serif">配信時間</text>
+          <text x="58" y="68" text-anchor="middle" font-size="9" fill="#3B6D11" font-family="sans-serif">月18日・50h</text>
+
+          <!-- Point 2 -->
+          <rect x="122" y="14" width="96" height="62" rx="10" fill="#EAF3DE"/>
+          <text x="170" y="36" text-anchor="middle" font-size="20" font-family="sans-serif">💰</text>
+          <text x="170" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="#27500A" font-family="sans-serif">報酬の仕組み</text>
+          <text x="170" y="68" text-anchor="middle" font-size="9" fill="#3B6D11" font-family="sans-serif">即時・100%受取</text>
+
+          <!-- Point 3 -->
+          <rect x="234" y="14" width="96" height="62" rx="10" fill="#EAF3DE"/>
+          <text x="282" y="36" text-anchor="middle" font-size="20" font-family="sans-serif">🏢</text>
+          <text x="282" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="#27500A" font-family="sans-serif">事務所説明</div></text>
+          <text x="282" y="68" text-anchor="middle" font-size="9" fill="#3B6D11" font-family="sans-serif">１次事務所</text>
+        </svg>
+      </div>
+
+      <div class="v-flow">
+        <div class="v-step">
+          <div class="v-step-icon">🕐</div>
+          <div class="v-step-body">
+            <div class="v-step-title">最低配信時間について</div>
+            <div class="v-step-desc">TikTokが公式クリエイターに定めている最低配信時間は<strong>月18日・50時間</strong>。時間は多めに伝えるのがgood。1日3〜4時間が稼いでいるライバーの目安。</div>
+          </div>
+        </div>
+        <div class="v-step">
+          <div class="v-step-icon">💰</div>
+          <div class="v-step-body">
+            <div class="v-step-title">報酬の仕組み</div>
+            <div class="v-step-desc">配信を切った瞬間からTikTokウォレットにお金が入る。弊社はクリエイターから手数料を取らず、<strong>報酬100%</strong>をいつでも引き出し可能。</div>
+          </div>
+        </div>
+        <div class="v-step">
+          <div class="v-step-icon">🏢</div>
+          <div class="v-step-body">
+            <div class="v-step-title">HUMEDIA japan. の特徴</div>
+            <div class="v-step-desc">TikTokと直接提携の<strong>１次事務所</strong>。クリエイター報酬は完全100%。新人ライバー同士のグループLINEで仲間がいる安心感を伝える。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-label">トーク例 — 報酬の説明</div>
+        「配信を切った瞬間からTikTokアプリのお財布（TikTokウォレット）にお金が入っています。弊社はクリエイターさんからお金を取らない形なので、自由にいつでも引き出していただいて構いません☺️」
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 3: 登録作業 -->
+<div class="section">
+  <div class="phase-card">
+    <div class="phase-header" onclick="togglePhase(3)">
+      <div class="phase-num p3">3</div>
+      <div class="phase-meta">
+        <div class="phase-name">ライバー登録作業</div>
+        <div class="phase-time">所要時間：25分</div>
+      </div>
+      <div class="phase-chev" id="chev3">▼</div>
+    </div>
+    <div class="phase-body" id="phase3">
+
+      <!-- Registration flow illustration -->
+      <div class="illus">
+        <svg viewBox="0 0 340 110" xmlns="http://www.w3.org/2000/svg">
+          <rect width="340" height="110" fill="#fffbf5"/>
+
+          <!-- Step bubbles with connecting line -->
+          <line x1="170" y1="32" x2="170" y2="90" stroke="#e0ddd6" stroke-width="1.5" stroke-dasharray="3,3"/>
+
+          <!-- ① 契約書 -->
+          <rect x="10" y="14" width="148" height="38" rx="10" fill="#FAEEDA"/>
+          <text x="30" y="29" font-size="10" font-weight="700" fill="#633806" font-family="sans-serif">① 契約書記入</text>
+          <text x="30" y="42" font-size="9" fill="#854F0B" font-family="sans-serif">Googleフォームに名前入力・送信</text>
+
+          <!-- ② システム登録 -->
+          <rect x="10" y="60" width="148" height="38" rx="10" fill="#FAEEDA"/>
+          <text x="30" y="75" font-size="10" font-weight="700" fill="#633806" font-family="sans-serif">② TikTokシステム登録</text>
+          <text x="30" y="88" font-size="9" fill="#854F0B" font-family="sans-serif">バックステージで招待・承認</text>
+
+          <!-- Arrow down -->
+          <polygon points="165,55 170,63 175,55" fill="#ccc"/>
+
+          <!-- ③ テスト配信 -->
+          <rect x="182" y="14" width="148" height="38" rx="10" fill="#E6F1FB"/>
+          <text x="202" y="29" font-size="10" font-weight="700" fill="#0C447C" font-family="sans-serif">③ テスト配信</text>
+          <text x="202" y="42" font-size="9" fill="#185FA5" font-family="sans-serif">30分 → 日程をLINEで送る</text>
+
+          <!-- Complete -->
+          <rect x="182" y="60" width="148" height="38" rx="10" fill="#EAF3DE"/>
+          <text x="256" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="#27500A" font-family="sans-serif">✅ 公式クリエイター登録完了</text>
+          <text x="256" y="88" text-anchor="middle" font-size="9" fill="#3B6D11" font-family="sans-serif">正式に活動スタート！</text>
+
+          <!-- Arrow right for ③→完了 -->
+          <polygon points="330,75 338,79 330,83" fill="#ccc"/>
+          <line x1="182" y1="79" x2="182" y2="79" stroke="#ccc"/>
+
+          <!-- Bottom -->
+          <text x="170" y="106" text-anchor="middle" font-size="9" fill="#aaa" font-family="sans-serif">画面共有しながら一緒に進める</text>
+        </svg>
+      </div>
+
+      <div class="v-flow">
+        <div class="v-step">
+          <div class="v-step-icon">📝</div>
+          <div class="v-step-body">
+            <div class="v-step-title">① 契約書記入</div>
+            <div class="v-step-desc">LINEに契約フォームURLを送付。内容確認後、名前を入力して送信してもらう。<br><span style="font-size:11px;color:#888;word-break:break-all;">https://forms.gle/nV5fWypaSW9TZL4Y8</span></div>
+            <div class="warn" style="margin-top:6px;">
+              <div class="warn-label">⚠ 注意</div>
+              Googleログインが必要。右下「…」→「ブラウザで開く」で誘導する
+            </div>
+          </div>
+        </div>
+        <div class="v-step">
+          <div class="v-step-icon">📲</div>
+          <div class="v-step-body">
+            <div class="v-step-title">② TikTokシステム登録（バックステージ）</div>
+            <div class="v-step-desc">URLをLINEに送り、<strong>画面共有</strong>しながら操作を案内する。<br><span style="font-size:11px;color:#888;">http://www.tiktok.com/t/ZSkVem7Rq/</span></div>
+            <ul class="check-list" style="margin-top:8px;">
+              <li><div class="check-box" onclick="this.classList.toggle('checked')"></div>「クリエイターをスカウト」→「クリエイターを招待」</li>
+              <li><div class="check-box" onclick="this.classList.toggle('checked')"></div>TikTok IDを入力（@なし）</li>
+              <li><div class="check-box" onclick="this.classList.toggle('checked')"></div>管理開始日：当日　期間：3年</li>
+              <li><div class="check-box" onclick="this.classList.toggle('checked')"></div>招待コードを入力</li>
+              <li><div class="check-box" onclick="this.classList.toggle('checked')"></div>候補者が「承認」を押す</li>
+              <li><div class="check-box" onclick="this.classList.toggle('checked')"></div>画面共有で登録完了を確認</li>
+            </ul>
+            <div class="warn" style="margin-top:6px;">
+              <div class="warn-label">⚠ 注意</div>
+              TikTokアプリを閉じた状態でURLをクリックするよう先に伝える
+            </div>
+          </div>
+        </div>
+        <div class="v-step">
+          <div class="v-step-icon">📡</div>
+          <div class="v-step-body">
+            <div class="v-step-title">③ テスト配信の日程設定</div>
+            <div class="v-step-desc"><strong>30分間の配信</strong>が必要。いつ頃できるか聞いて日程を決め、LINEで確認を送る。</div>
+            <div class="tip" style="margin-top:6px;">
+              <div class="tip-label">一言添える</div>
+              「配信を始める前にグループLINEに一本入れてくれると助かります！」
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NG Rules -->
+      <div class="div"></div>
+      <div style="font-size:12px;font-weight:700;color:#A32D2D;margin-bottom:8px;">配信NGルールの説明（必ず伝える）</div>
+
+      <div class="illus">
+        <svg viewBox="0 0 340 80" xmlns="http://www.w3.org/2000/svg">
+          <rect width="340" height="80" fill="#fff5f5"/>
+          <!-- NG items -->
+          <rect x="10" y="12" width="60" height="56" rx="8" fill="#FCEBEB"/>
+          <text x="40" y="34" text-anchor="middle" font-size="16" font-family="sans-serif">🔞</text>
+          <text x="40" y="50" text-anchor="middle" font-size="8" font-weight="700" fill="#A32D2D" font-family="sans-serif">性的発言</text>
+          <text x="40" y="62" text-anchor="middle" font-size="7" fill="#c44" font-family="sans-serif">露出・ワード</text>
+
+          <rect x="78" y="12" width="60" height="56" rx="8" fill="#FCEBEB"/>
+          <text x="108" y="34" text-anchor="middle" font-size="16" font-family="sans-serif">⚠️</text>
+          <text x="108" y="50" text-anchor="middle" font-size="8" font-weight="700" fill="#A32D2D" font-family="sans-serif">暴力的発言</text>
+          <text x="108" y="62" text-anchor="middle" font-size="7" fill="#c44" font-family="sans-serif">BAN対象</text>
+
+          <rect x="146" y="12" width="60" height="56" rx="8" fill="#FCEBEB"/>
+          <text x="176" y="34" text-anchor="middle" font-size="16" font-family="sans-serif">🗳️</text>
+          <text x="176" y="50" text-anchor="middle" font-size="8" font-weight="700" fill="#A32D2D" font-family="sans-serif">政治的発言</text>
+          <text x="176" y="62" text-anchor="middle" font-size="7" fill="#c44" font-family="sans-serif">一切NG</text>
+
+          <rect x="214" y="12" width="60" height="56" rx="8" fill="#FCEBEB"/>
+          <text x="244" y="34" text-anchor="middle" font-size="16" font-family="sans-serif">🚬</text>
+          <text x="244" y="50" text-anchor="middle" font-size="8" font-weight="700" fill="#A32D2D" font-family="sans-serif">タバコ</text>
+          <text x="244" y="62" text-anchor="middle" font-size="7" fill="#c44" font-family="sans-serif">配信中NG</text>
+
+          <rect x="282" y="12" width="50" height="56" rx="8" fill="#FCEBEB"/>
+          <text x="307" y="34" text-anchor="middle" font-size="16" font-family="sans-serif">🍶</text>
+          <text x="307" y="50" text-anchor="middle" font-size="8" font-weight="700" fill="#A32D2D" font-family="sans-serif">酒ラベル</text>
+          <text x="307" y="62" text-anchor="middle" font-size="7" fill="#c44" font-family="sans-serif">映らないよう</text>
+        </svg>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- PHASE 4: 目標設定 -->
+<div class="section">
+  <div class="phase-card">
+    <div class="phase-header" onclick="togglePhase(4)">
+      <div class="phase-num p4">4</div>
+      <div class="phase-meta">
+        <div class="phase-name">固定配信時間・目標ダイヤ設定</div>
+        <div class="phase-time">所要時間：10分</div>
+      </div>
+      <div class="phase-chev" id="chev4">▼</div>
+    </div>
+    <div class="phase-body" id="phase4">
+
+      <!-- Illustration: goal setting -->
+      <div class="illus">
+        <svg viewBox="0 0 340 90" xmlns="http://www.w3.org/2000/svg">
+          <rect width="340" height="90" fill="#fef8ff"/>
+
+          <!-- Clock icon -->
+          <rect x="10" y="14" width="148" height="62" rx="10" fill="#FBEAF0"/>
+          <text x="84" y="42" text-anchor="middle" font-size="22" font-family="sans-serif">🕐</text>
+          <text x="84" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="#72243E" font-family="sans-serif">固定配信時間を決める</text>
+          <text x="84" y="73" text-anchor="middle" font-size="9" fill="#993556" font-family="sans-serif">LINEのアナウンスに固定</text>
+
+          <!-- Arrow -->
+          <polygon points="163,44 171,48 163,52" fill="#ccc"/>
+          <line x1="158" y1="48" x2="171" y2="48" stroke="#ccc" stroke-width="1.5"/>
+
+          <!-- Diamond target -->
+          <rect x="182" y="14" width="148" height="62" rx="10" fill="#FBEAF0"/>
+          <text x="256" y="42" text-anchor="middle" font-size="22" font-family="sans-serif">💎</text>
+          <text x="256" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="#72243E" font-family="sans-serif">月間目標ダイヤを設定</text>
+          <text x="256" y="73" text-anchor="middle" font-size="9" fill="#993556" font-family="sans-serif">日次ダイヤに落とし込む</text>
+        </svg>
+      </div>
+
+      <div class="v-flow">
+        <div class="v-step">
+          <div class="v-step-icon">📅</div>
+          <div class="v-step-body">
+            <div class="v-step-title">固定配信時間を設定</div>
+            <div class="v-step-desc">リスナーが「この時間に配信がある」とわかるよう時間を固定。決まったらLINEのアナウンスに入れる。</div>
+          </div>
+        </div>
+        <div class="v-step">
+          <div class="v-step-icon">💎</div>
+          <div class="v-step-body">
+            <div class="v-step-title">月収・ダイヤ目標を計算して伝える</div>
+            <div class="v-step-desc">月収希望から必要な月間ダイヤ数を計算し、毎日の目標ダイヤ数に落とし込む。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diamond Calculator -->
+      <div class="calc-box">
+        <div class="calc-title">💎 ダイヤ目標かんたん計算</div>
+        <div class="calc-row">
+          <div class="calc-label">月収目標（万円）</div>
+          <input class="calc-input" type="number" id="income" value="5" min="1" oninput="calcDiamond()">
+        </div>
+        <div class="calc-row">
+          <div class="calc-label">配信日数（日/月）</div>
+          <input class="calc-input" type="number" id="days" value="20" min="1" max="31" oninput="calcDiamond()">
+        </div>
+        <div class="calc-result" id="calc-result">
+          <div class="calc-result-label">月間必要ダイヤ数</div>
+          <div class="calc-result-val" id="monthly-diamond">500,000 ダイヤ</div>
+          <div class="calc-result-sub" id="daily-diamond">1日あたり：約 25,000 ダイヤ</div>
+        </div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-label">トーク例</div>
+        「○○さんが月収○万円欲しいとなると○○ダイヤ必要です。毎日○○ダイヤ獲得していければ達成できるので、ここを目指してやっていきましょう！」
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="footer">HUMEDIA japan. — マネージャー内部資料</div>
+
+<script>
+function togglePhase(n) {
+  var body = document.getElementById('phase' + n);
+  var chev = document.getElementById('chev' + n);
+  var isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  chev.classList.toggle('open', !isOpen);
+}
+
+function calcDiamond() {
+  var income = parseFloat(document.getElementById('income').value) || 0;
+  var days = parseInt(document.getElementById('days').value) || 1;
+  // 1万円 ≒ 100,000 ダイヤ（概算レート）
+  var monthly = Math.round(income * 100000);
+  var daily = Math.round(monthly / days);
+  document.getElementById('monthly-diamond').textContent = monthly.toLocaleString() + ' ダイヤ';
+  document.getElementById('daily-diamond').textContent = '1日あたり：約 ' + daily.toLocaleString() + ' ダイヤ';
+}
+</script>
+</body>
+</html>
